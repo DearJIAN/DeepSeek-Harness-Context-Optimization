@@ -20,6 +20,7 @@ if(!file||file==='--help'){
       const usage=r.usage??[];
       return {run:r.run,success:r.success,elapsedMs:r.elapsedMs??null,searches:r.searchCalls??null,skillLoads:r.skillLoads??null,
         tools:r.requests?.[0]?.tools??null,skillCatalogBytes:r.skillCatalogBytes??null,
+        observedRequests:r.wire?.length?r.wire:r.requests??[],
         turns:Object.fromEntries([...new Set(usage.map(x=>x[0]))].map(turn=>[turn,totals(usage.filter(x=>x[0]===turn))])),
         totals:usage.length?totals(usage):null};
     });

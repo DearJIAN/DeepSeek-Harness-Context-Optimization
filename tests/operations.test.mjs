@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {copyFileSync,lstatSync,mkdtempSync,mkdirSync,readFileSync,rmSync,rmdirSync,unlinkSync,writeFileSync} from 'node:fs';
+import {lstatSync,mkdtempSync,readFileSync,rmSync,unlinkSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {build,pin,standardPath} from '../scripts/build.mjs';
 import {manage} from '../scripts/profile.mjs';
 import {diagnose} from '../scripts/diagnose.mjs';
+import {wireMetrics} from '../benchmarks/wire-metrics.mjs';
 
 const declaration=[
   '- insert:',
@@ -101,4 +102,12 @@ test('stdio MCP rejects invalid arguments and unknown operations',()=>{
   assert.equal(responses[1].result.tools[0].name,'lookup');
   assert.equal(responses[2].result.isError,true);
   assert.equal(responses[3].error.code,-32601);
+});
+
+test('live wire measurements use UTF-8 counts and omit endpoint and content',()=>{
+  const endpoint='https://api.deepseek.com/anthropic/v1/messages';
+  const body=JSON.stringify({output_config:{effort:'high'},tools:[{defer_loading:true,name:'sensitive'}],
+    messages:[{content:[{type:'tool_addition',text:'中文'},{type:'tool_reference'}]}]});
+  assert.deepEqual(wireMetrics(endpoint,{body}),{bodyBytes:Buffer.byteLength(body),tools:1,deferred:1,additions:1,references:1});
+  assert.equal(wireMetrics('https://example.org/anthropic/v1/messages',{body}),null);
 });

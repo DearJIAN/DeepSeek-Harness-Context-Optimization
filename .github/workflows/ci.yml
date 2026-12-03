@@ -19,3 +19,4 @@ jobs:
       - run: npm run check
       - run: node benchmarks/compare.mjs benchmarks/data/provider-historical.json
       - run: node benchmarks/compare.mjs benchmarks/data/fixture-windows.json
+      - run: node benchmarks/compare.mjs benchmarks/data/provider-phase2-historical.json

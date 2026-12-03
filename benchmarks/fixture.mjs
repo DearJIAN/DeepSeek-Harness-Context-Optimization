@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
+import {attachWireMetrics} from './wire-metrics.mjs';
 
 const modules=process.env.DSH_BENCH_ASAR&&join(process.env.DSH_BENCH_ASAR,'dsh/node_modules/@deepseek-ai');
 const use=name=>import(pathToFileURL(join(modules,name,'lib/index.js')).href);
@@ -77,6 +78,8 @@ async function run(ctx){
   }
   ctx.llm.registerAdapter(['context-fixture'],new FixtureAdapter());
   const mode=process.env.DSH_BENCH_MODE??'fixture';
+  const wire=[];
+  if(mode==='live')attachWireMetrics(ctx,wire);
   const selection=mode==='live'
     ? {provider:'deepseek-account',model:'deepseek-flash',reasoningEffort:'high'}
     : {provider:'context-fixture',model:'deterministic'};
@@ -120,7 +123,7 @@ async function run(ctx){
         skillLoads:trail.filter(x=>x==='skill').length,found,
         success:ends.length===3&&ends.every(x=>x==='completed')&&found,
         skillCatalogBytes:rows.filter(x=>x?.type==='user/message'&&x.data.source?.kind==='skill-catalog').reduce((n,x)=>n+Buffer.byteLength(metric({data:{message:x.data}})),0),
-        usage,requests:mode==='live'?rows.filter(x=>x?.type==='request/header').map(x=>{const tools=x.data.header.tools??[];return {tools:tools.length,mcp:tools.filter(t=>t.name.startsWith('mcp__')).length,schemaBytes:Buffer.byteLength(JSON.stringify(tools))};}):requestMetrics.splice(0)});
+        usage,...(mode==='live'?{wire:wire.splice(0)}:{}),requests:mode==='live'?rows.filter(x=>x?.type==='request/header').map(x=>{const tools=x.data.header.tools??[];return {tools:tools.length,mcp:tools.filter(t=>t.name.startsWith('mcp__')).length,schemaBytes:Buffer.byteLength(JSON.stringify(tools))};}):requestMetrics.splice(0)});
     }
   }
   console.log(JSON.stringify({benchmark:'synthetic-calibration-v1',promptHash:createHash('sha256').update(JSON.stringify(prompts)).digest('hex'),runs:output}));

@@ -30,10 +30,22 @@ The same-text greeting saved **109,465** complete input tokens (84.72%). The **1
 
 Initial Harness declarations were **364 total / 309 MCP / 421,422 schema bytes** versus **57 total / 0 MCP / 54,263 schema bytes**. The logged native catalog was **45,134 UTF-8 bytes** versus zero. The collector counts header snapshots at declaration changes. Schema bytes represent serialized definitions at that boundary. Full HTTP payload bytes and provider billing amounts are unavailable. Provider usage rows store `[turn, step, uncachedInput, cacheRead, cacheWrite, output]`. Full input is their three input categories summed. Cache hit rate uses cache-read divided by full input. The archived route reported zero cache writes in these runs.
 
+## Earlier isolated provider A/B/C · archival
+
+These records use the earlier isolated profile, the same two user messages, and the same account route and high reasoning as one another. Keep this separate from the Desktop comparison: the isolated profile exposed a different tool population. The earlier lab instrumentation counted UTF-8 JSON body bytes at the provider adapter's fetch boundary, excluding HTTP headers and framing. Each warm sample has one session. The warmed cache was observed, with no forced cache reset.
+
+| Preset | Initial tools | Catalog entries / bytes | First / follow-up body bytes | First input / miss | Follow-up input / miss |
+|---|---:|---:|---:|---:|---:|
+| Standard | 340 | 118 / 45,134 | 968,886 / 467,329 | 119,648 / 224 | 119,743 / 191 |
+| Tool Search | 32 | 118 / 27,225 | 180,011 / 83,633 | 16,206 / 206 | 16,390 / 134 |
+| Tool Search + Skill Search | 33 | 0 / 0 | 97,804 / 57,301 | 10,183 / 199 | 10,375 / 135 |
+
+All completed both turns without search. A separate first-observed combined run used 10,183 input tokens and 8,647 miss tokens. The matched sample's full input was the same, while observed cache hit rose from 15.08% to 98.05% when warmed. The [archived JSON](../benchmarks/data/provider-phase2-historical.json) includes elapsed times, output, and per-request deferred, addition and reference counts.
+
 ## Reproduce and interpret
 
 Run the commands in [install.md](install.md). Redirect the benchmark process's JSON output to a local file, then run `node benchmarks/compare.mjs <file>`. The report shows each sample, aggregated input and miss totals when available, success rate and medians. Diagnostics can extract a shareable usage summary by allowlist from a specifically selected log.
 
-An opt-in provider benchmark is available via `benchmarks/run.ps1 -Live` for a separately provisioned lab, with the same synthetic prompts, pinned account route and high reasoning. Treat it as experimental until tested with an authorized provider account. The runner does not copy credentials. Record cache warmth by observed hit/miss counts. Historical metrics are a reference, and provider behavior may drift.
+An opt-in provider benchmark is available via `benchmarks/run.ps1 -Live` for a separately provisioned lab, with the same synthetic prompts, pinned account route and high reasoning. Treat it as experimental until tested with an authorized provider account. The runner does not copy credentials. On the expected Anthropic-compatible endpoint the live runner also emits numeric JSON body measurements without retaining headers or payload contents. Record cache warmth by observed hit/miss counts. Historical metrics are a reference, and provider behavior may drift.
 
 The locally packed 0.2.1 bundle contained seven project/local-overlay files and had SHA-256 `0a407002263cf611c066b3e25c90541dc31ef45897cf5eb3b763762b76ea7b6e`. Locally generated path-specific archives may differ across installations.
