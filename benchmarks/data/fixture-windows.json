@@ -1,0 +1,687 @@
+{
+  "benchmark": "synthetic-calibration-v1",
+  "promptHash": "0cca24458e6b1e63a199c3df3b91060ffc6b133b334873fb5cc9ec3f9d1dac0b",
+  "runs": [
+    {
+      "mode": "fixture",
+      "run": 1,
+      "preset": "standard",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        159,
+        119,
+        44
+      ],
+      "elapsedMs": 327,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 0,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 1165,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "standard",
+          "turn": 1,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 2,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 2,
+          "step": 2,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 3,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 1,
+      "preset": "local-tool-search",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        87,
+        142,
+        42
+      ],
+      "elapsedMs": 274,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 1,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 1624,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "local-tool-search",
+          "turn": 1,
+          "step": 1,
+          "tools": 31,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28472,
+          "additions": 0
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 1,
+          "tools": 31,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28472,
+          "additions": 0
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 2,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 3,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 3,
+          "step": 1,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 1,
+      "preset": "local-skill-search",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        71,
+        128,
+        34
+      ],
+      "elapsedMs": 236,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 2,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 0,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "local-skill-search",
+          "turn": 1,
+          "step": 1,
+          "tools": 32,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28848,
+          "additions": 0
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 1,
+          "tools": 32,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28848,
+          "additions": 0
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 2,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 3,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 3,
+          "step": 1,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 2,
+      "preset": "local-skill-search",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        57,
+        119,
+        34
+      ],
+      "elapsedMs": 213,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 2,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 0,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "local-skill-search",
+          "turn": 1,
+          "step": 1,
+          "tools": 32,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28848,
+          "additions": 0
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 1,
+          "tools": 32,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28848,
+          "additions": 0
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 2,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 3,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 3,
+          "step": 1,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 2,
+      "preset": "local-tool-search",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        60,
+        114,
+        34
+      ],
+      "elapsedMs": 211,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 1,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 1624,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "local-tool-search",
+          "turn": 1,
+          "step": 1,
+          "tools": 31,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28472,
+          "additions": 0
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 1,
+          "tools": 31,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28472,
+          "additions": 0
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 2,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 3,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 3,
+          "step": 1,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 2,
+      "preset": "standard",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        63,
+        72,
+        36
+      ],
+      "elapsedMs": 175,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 0,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 1165,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "standard",
+          "turn": 1,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 2,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 2,
+          "step": 2,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 3,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 3,
+      "preset": "standard",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        78,
+        77,
+        35
+      ],
+      "elapsedMs": 194,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 0,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 1165,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "standard",
+          "turn": 1,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 2,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 2,
+          "step": 2,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        },
+        {
+          "preset": "standard",
+          "turn": 3,
+          "step": 1,
+          "tools": 31,
+          "mcp": 1,
+          "deferred": 0,
+          "schemaBytes": 28390,
+          "additions": 0
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 3,
+      "preset": "local-tool-search",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        63,
+        130,
+        39
+      ],
+      "elapsedMs": 236,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 1,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 1624,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "local-tool-search",
+          "turn": 1,
+          "step": 1,
+          "tools": 31,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28472,
+          "additions": 0
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 1,
+          "tools": 31,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28472,
+          "additions": 0
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 2,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 2,
+          "step": 3,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        },
+        {
+          "preset": "local-tool-search",
+          "turn": 3,
+          "step": 1,
+          "tools": 32,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 28714,
+          "additions": 1
+        }
+      ]
+    },
+    {
+      "mode": "fixture",
+      "run": 3,
+      "preset": "local-skill-search",
+      "route": {
+        "provider": "context-fixture",
+        "model": "deterministic"
+      },
+      "timing": [
+        63,
+        193,
+        43
+      ],
+      "elapsedMs": 302,
+      "ends": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "fixtureCalls": 1,
+      "searchCalls": 2,
+      "skillLoads": 1,
+      "found": true,
+      "success": true,
+      "skillCatalogBytes": 0,
+      "usage": [],
+      "requests": [
+        {
+          "preset": "local-skill-search",
+          "turn": 1,
+          "step": 1,
+          "tools": 32,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28848,
+          "additions": 0
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 1,
+          "tools": 32,
+          "mcp": 0,
+          "deferred": 0,
+          "schemaBytes": 28848,
+          "additions": 0
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 2,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 2,
+          "step": 3,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        },
+        {
+          "preset": "local-skill-search",
+          "turn": 3,
+          "step": 1,
+          "tools": 33,
+          "mcp": 1,
+          "deferred": 1,
+          "schemaBytes": 29090,
+          "additions": 1
+        }
+      ]
+    }
+  ]
+}

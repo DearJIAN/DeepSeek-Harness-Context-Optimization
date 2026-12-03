@@ -1,0 +1,15 @@
+# Troubleshooting
+
+On 0.2.2-rc.5, begin with `node scripts/profile.mjs check .lab` and `node scripts/diagnose.mjs $session`. In Desktop, the session's title area shows the effective preset. For isolated logs, set `$session` to one chosen file below `.lab/sessions`. Compare the diagnostic counts with the matching environment. Keep full logs local.
+
+| Symptom | Evidence and cause | Repair and verification |
+|---|---|---|
+| New greeting consumes Standard-scale context | Confirmed in historical Standard traces. The first header shows MCP definitions and a native catalog event. An existing session can still carry Standard history after preset changes. | Select the combined preset in a new isolated session. Check for `toolSearch:true`, `skillSearch:true`, no initial fixture MCP and no fresh catalog. Compare the first actual request. |
+| Tool Search active but catalog still visible | Expected in the first-stage preset, where native descriptions are capped at 160 characters. A catalog proposal in a fresh combined session points to compositing or pre-step ordering. | Verify effective preset and `src/skill-search.mjs` listener registration. Test truncated-catalog Tool Search and zero-catalog combined mode separately. Revert to Standard if the isolated preset fails. |
+| MCP list reappears or tool disappears after restart | Preventive check. A changed upstream tool or header format, wrong preset, a disconnected service or stale registration can affect visibility. | Compare first versus changed headers, run the stdio fixture, and use an exact service/tool name. Recheck on a new session. Use Standard to verify service availability independently. |
+| Skill search misses a task | Confirm eligibility in the local snapshot, then compare an exact name to a short natural-language query. Search aliases, scoring thresholds and the active workspace affect results. | Test an explicit invocation and add a focused retrieval regression before changing ranking. Confirm a loaded body and intended outcome. |
+| Cache percentage falls after activation | Confirmed in the archived task. Search output and newly activated schemas reached the request in addition to history. Workflow elapsed time can also vary with the model. | Compare per-step and aggregate miss counts at equal task scope. Distinguish first request, tool loop and subsequent turn. Preserve route, task and declaration order when rerunning. |
+| Profile moved, link missing, installation incomplete | Preventive check. Check reports an absent link or mismatched manifest/receipt. | With confirmed missing link, preview `node scripts/profile.mjs repair .lab`, then apply and rerun check and fixture. For a moved or modified bundle, create a fresh lab and preserve the old data. |
+| New upstream build stops installation | Version or preset layout guard detected drift. | Follow [upgrade](release.md), compare upstream services and projection, then rerun the native fixture before admitting the new version. |
+
+Source import and initial project changes are traceable through `git log -- src scripts benchmarks`. The archived observations predate the first public project commit.
