@@ -49,3 +49,5 @@ Run the commands in [install.md](install.md). Redirect the benchmark process's J
 An opt-in provider benchmark is available via `benchmarks/run.ps1 -Live` for a separately provisioned lab, with the same synthetic prompts, pinned account route and high reasoning. Treat it as experimental until tested with an authorized provider account. The runner does not copy credentials. On the expected Anthropic-compatible endpoint the live runner also emits numeric JSON body measurements without retaining headers or payload contents. Record cache warmth by observed hit/miss counts. Historical metrics are a reference, and provider behavior may drift.
 
 The locally packed 0.2.1 bundle contained seven project/local-overlay files and had SHA-256 `0a407002263cf611c066b3e25c90541dc31ef45897cf5eb3b763762b76ea7b6e`. Locally generated path-specific archives may differ across installations.
+
+The [historical acceptance archive](historical-acceptance.zh-CN.md) records the earlier Tool Search and Skill Search qualifications, the Desktop preset switching failure and rollback, and the verified fix with live cache measurements.

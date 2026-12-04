@@ -32,3 +32,5 @@ node benchmarks/compare.mjs benchmarks/data/fixture-windows.json
 ```
 
 [架构](docs/architecture.md) · [兼容性](COMPATIBILITY.md) · [故障手册](docs/troubleshooting.md) · [升级发布](docs/release.md) · [许可证](docs/redistribution.md)。自研代码许可证待维护者选定，上游运行时从官方获取。
+
+[历史验收与正式环境复验](docs/historical-acceptance.zh-CN.md) 归档了早期隔离试验、正式 Desktop 回退缺陷、默认预设修复与缓存复验。

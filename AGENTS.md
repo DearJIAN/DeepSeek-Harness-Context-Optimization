@@ -7,3 +7,5 @@
 5. Keep synthetic and historical provider evidence separate. Update state, compatibility, changelog and validation with behavior changes. Inspect the Git index with `npm run check`. Exclude raw requests, local profiles, logs, and generated bundles containing machine paths.
 
 [Release checklist](docs/release.md) · [Original scope](EXECUTION_PLAN.md)
+
+Use the [historical acceptance archive](docs/historical-acceptance.zh-CN.md) for earlier failure evidence, the Desktop rollback and fix, and cache observations. Read current state before treating any historical default as active.

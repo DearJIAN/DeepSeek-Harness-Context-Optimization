@@ -12,3 +12,5 @@ The original isolated bundle and active installed bundle were compared locally. 
 | Installed Standard declaration | `e40bb192ed3b835312c2acd2ccd64d3bc4b85f80a7bc95b132cb18fbee190b5d` |
 
 The earlier deployment included a local preset package, unit tests, and provider logs. This repository carries plugin source and narrowly allowlisted measurements derived from those logs. [Compatibility](COMPATIBILITY.md) · [Validation](docs/validation.md)
+
+The [historical acceptance archive](docs/historical-acceptance.zh-CN.md) records why Desktop temporarily reverted to Standard before the preset lifecycle fix, and how that fix was verified.
