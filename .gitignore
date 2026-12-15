@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.lab/
+.local/
+*.asar
+*.tgz
+*.zstd
+*.ndjson
+*.jsonl
+*.log
+.env*
+.credentials*
+!benchmarks/data/*.json
+*.local.json
