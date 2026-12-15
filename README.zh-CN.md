@@ -2,7 +2,7 @@
 
 [English](README.md) · [工程现状](CURRENT_STATE.md) · [AI 维护入口](AGENTS.md)
 
-**Tool Search** 按需声明 MCP 工具，保留截短的 Skill 目录。**Tool Search + Skill Search** 同时按需发现 Skill，匹配后由原生 `skill(name)` 加载正文。原有 **Standard** 可用于对照和回退。插件沿用 Harness 的权限、审批、沙箱及工具执行路径。两份插件源码与以前的部署逐字节一致，本仓库新增隔离安装、诊断、修复、基准实验和维护文档。
+**Tool Search** 按需声明 MCP 工具，保留截短的 Skill 目录。**Tool Search + Skill Search** 同时按需发现 Skill，匹配后由原生 `skill(name)` 加载正文。原有 **Standard** 可用于对照和回退。插件沿用 Harness 的权限、审批、沙箱及工具执行路径。本仓库提供隔离安装、诊断、修复、基准实验和维护文档。0.2.2 增加 0.3.0-rc.2 的注册表适配；其本机验证范围和未完成的隔离验证见兼容性说明。
 
 ## 在 Windows 隔离环境复现
 

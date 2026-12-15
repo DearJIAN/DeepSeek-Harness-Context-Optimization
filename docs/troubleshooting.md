@@ -13,3 +13,7 @@ On 0.2.2-rc.5, begin with `node scripts/profile.mjs check .lab` and `node script
 | New upstream build stops installation | Version or preset layout guard detected drift. | Follow [upgrade](release.md), compare upstream services and projection, then rerun the native fixture before admitting the new version. |
 
 Source import and initial project changes are traceable through `git log -- src scripts benchmarks`. The archived observations predate the first public project commit.
+
+## Desktop 0.3.0-rc.2 upgrade
+
+An older copied preset can fail with `tool-office ... never started` because the installed distribution no longer ships `@deepseek-ai/dsh-tool-office`. The old Tool Search module can then fail with `runtime.view is not a function`. Back up the existing preset and profile before changes; preserve all instructions and other components. Version 0.2.2 adapts the registry and can build new presets from the current Standard. For an existing customized deployment, compare and selectively remove only the missing Office entry and adapt the module; do not overwrite its preset with a generated one. Restart and validate a new session. This local repair did not establish equivalence of the former Office tool or validate every provider.

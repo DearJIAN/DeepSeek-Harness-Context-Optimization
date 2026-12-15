@@ -1,5 +1,10 @@
 # Current state
 
+Update 2026-12-15: the local Desktop runs 0.3.0-rc.2. Its deployed 0.2.0 combined preset was repaired in place: obsolete `tool-office` reference removed from that preset, and Tool Search adapted to the changed registry interface. A new Desktop session searched skills and GitHub tools, loaded a skill and listed a GitHub repository root. The local package metadata still says 0.2.0; repository 0.2.2 is a source/build update, not an automatic production upgrade. The separate Tool Search-only deployed preset still retains the old Office reference and was not retested. The generated 0.3 bundle builds but has not passed the isolated three-preset runtime fixture.
+
+The following 2026-12-04 details are historical.
+
+
 Checked 2026-12-04. The installed runtime reports **0.2.2-rc.5**. The existing Desktop default is **Tool Search + Skill Search** (`local-skill-search`) with installed package **0.2.0**. **Standard** (`standard`) and **Tool Search** (`local-tool-search`) remain selectable. This project did not write the production profile, package, desktop settings, account route or CC Switch configuration.
 
 The original isolated bundle and active installed bundle were compared locally. The same two modules are in this checkout. Candidate **0.2.1** changes packaging and qualification tooling. It derives the preset configuration at build time to keep machine paths local.

@@ -61,7 +61,7 @@ export function apply(ctx) {
   });
   function attach(agent) {
     const runtime = agent.ctx.tools;
-    const initial = runtime.view(agent);
+    const initial = typeof runtime.view === 'function' ? runtime.view(agent) : {visible: new Map(runtime.getAll(agent).map(tool => [tool.name, tool])), restrictableNames: runtime.names(agent).restrictable};
     const hidden = new Map([...initial.visible].filter(([name]) =>
       name.startsWith('mcp__') && initial.restrictableNames.has(name)));
     const allowed = new Set([...initial.restrictableNames].filter(name =>
@@ -93,9 +93,9 @@ export function apply(ctx) {
         execute({query},execution) {
           execution.signal?.throwIfAborted();
           if (typeof query !== 'string' || !query.trim() || query.length > 240) return [];
-          const current = runtime.view(agent);
+          const current = typeof runtime.view === 'function' ? runtime.view(agent) : {visible: new Map(runtime.getAll(agent).map(tool => [tool.name, tool])), restrictableNames: runtime.names(agent).restrictable};
           const discovered = new Map(hidden);
-          for (const tool of runtime.definitions()) {
+          for (const tool of (typeof runtime.definitions === 'function' ? runtime.definitions() : runtime.getAll())) {
             if (tool.name.startsWith('mcp__')) discovered.set(tool.name,tool);
           }
           const catalog = [...discovered.values()].filter(tool =>

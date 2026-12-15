@@ -4,7 +4,7 @@
 
 Two Cordis presets for DeepSeek Harness move MCP and Skill discovery to on-demand search. **Tool Search** delays MCP declarations and retains a shortened Skill catalog. **Tool Search + Skill Search** also discovers Skills on demand. Both use native tool execution and policy checks. The original **Standard** preset remains available.
 
-The two plugin modules match the previous deployment byte for byte. This repository adds an isolated installer, diagnostics, benchmarks and public-safe evidence. The verified target is Windows Harness Desktop **0.2.2-rc.5**, using Node.js **24.22.3**.
+This repository adds an isolated installer, diagnostics, benchmarks and public-safe evidence. The fully qualified target is Windows Harness Desktop **0.2.2-rc.5**, using Node.js **24.22.3**. Version 0.2.2 adds a registry adapter and build support for **0.3.0-rc.2**; local Desktop recovery was verified, while the generated bundle and three-preset fixture remain unqualified on that version. See [compatibility](COMPATIBILITY.md).
 
 ## Quick start
 

@@ -79,6 +79,14 @@ test('build, checked install, degraded link repair, rollback and uninstall',t=>{
   assert.equal(readFileSync(manifest,'utf8'),pristine);
 });
 
+test('build accepts the 0.3.0-rc.2 manifest pair',t=>{
+  const root=mkdtempSync(join(tmpdir(),'context-opt-030-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const app=join(root,'fixture.asar');
+  fixture(app,'0.3.0-rc.2');
+  assert.equal(build(app,join(root,'bundle')).harnessVersion,'0.3.0-rc.2');
+});
+
 test('diagnostics export counts and allowlisted route only',()=>{
   const result=diagnose([{agentPreset:'local-skill-search'},
     {type:'request/header',data:{header:{config:{provider:'opaque-provider',credential:'sensitive-marker'},tools:[{name:'mcp__hidden__private',description:'sensitive-marker'}]}}},

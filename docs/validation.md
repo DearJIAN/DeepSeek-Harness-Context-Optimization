@@ -51,3 +51,7 @@ An opt-in provider benchmark is available via `benchmarks/run.ps1 -Live` for a s
 The locally packed 0.2.1 bundle contained seven project/local-overlay files and had SHA-256 `0a407002263cf611c066b3e25c90541dc31ef45897cf5eb3b763762b76ea7b6e`. Locally generated path-specific archives may differ across installations.
 
 The [historical acceptance archive](historical-acceptance.zh-CN.md) records the earlier Tool Search and Skill Search qualifications, the Desktop preset switching failure and rollback, and the verified fix with live cache measurements.
+
+## 2026-12-15 Desktop recovery
+
+On the user-authorized Windows Desktop 0.3.0-rc.2 installation, the existing combined preset was backed up and repaired in place. After restart, a new session searched skills and GitHub tools, loaded `paper-polish`, and listed a GitHub repository root. The source build from the local 0.3 ASAR succeeded. This was a live Desktop smoke test of the repaired existing bundle, not a test of the generated bundle or a three-preset isolated fixture. The Tool Search-only deployed preset and Office functionality were not validated. No controlled token or cache comparison was run.

@@ -34,9 +34,12 @@ export function build(appPath,output) {
   const app=resolve(appPath);
   const target=resolve(output);
   if(existsSync(target)) throw new Error('Build output must be a new directory');
+  let harnessVersion;
   const standard=asar(app,read=>{
     for(const manifest of ['package.json','dsh/package.json']){
-      if(JSON.parse(read(manifest)).version!==pin.harnessVersion) throw new Error('Unsupported Harness version');
+      const version=JSON.parse(read(manifest)).version;
+      if(![pin.harnessVersion, ...pin.additionalHarnessVersions].includes(version) || (harnessVersion && harnessVersion!==version)) throw new Error('Unsupported Harness version');
+      harnessVersion=version;
     }
     return read(standardPath);
   });
@@ -56,7 +59,7 @@ export function build(appPath,output) {
     if(file==='locale') continue;
     hashes[file]=sha(readFileSync(join(target,relative)));
   }
-  return {harnessVersion:pin.harnessVersion,bundleVersion:pin.bundleVersion,upstreamStandardSha256:sha(standard),files:hashes};
+  return {harnessVersion,bundleVersion:pin.bundleVersion,upstreamStandardSha256:sha(standard),files:hashes};
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
