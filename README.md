@@ -6,6 +6,18 @@ Two Cordis presets for DeepSeek Harness move MCP and Skill discovery to on-deman
 
 This repository adds an isolated installer, diagnostics, benchmarks and public-safe evidence. The fully qualified target is Windows Harness Desktop **0.2.2-rc.5**, using Node.js **24.22.3**. Version 0.2.2 adds a registry adapter and build support for **0.3.0-rc.2**; local Desktop recovery was verified, while the generated bundle and three-preset fixture remain unqualified on that version. See [compatibility](COMPATIBILITY.md).
 
+## Greeting comparison in Desktop
+
+These user-provided Desktop screenshots show the same `hi` prompt. The combined preset displays approximately **16K tok**; Standard displays approximately **96.9K tok** and a `skill-catalog` injection. These are rounded UI usage figures from one example. The screenshots do not establish the model, cache state, or all other test conditions, so they do not establish a fixed reduction or general performance.
+
+**Combined preset: Tool Search + Skill Search**
+
+![Combined preset responding to hi with approximately 16K tok shown](docs/images/greeting-combined-preset.jpg)
+
+**Standard mode**
+
+![Standard mode responding to hi with skill-catalog and approximately 96.9K tok shown](docs/images/greeting-standard.jpg)
+
 ## Quick start
 
 In PowerShell 7 set `HARNESS_INSTALL` to your own Desktop installation directory and run from a fresh checkout.

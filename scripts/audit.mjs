@@ -8,8 +8,16 @@ const patterns={
   localConfiguration:/(?:^|\n)\s*(?:cookie|api[_-]?key|client[_-]?secret|password|access[_-]?token)\s*:\s*["']?[\w./+=-]{12,}/i
 };
 const names=run(['ls-files','-z']).split('\0').filter(Boolean);
+const approvedImages=new Set(['docs/images/greeting-combined-preset.jpg','docs/images/greeting-standard.jpg']);
 let failed=false;
 for(const path of names){
+  if(approvedImages.has(path)){
+    const bytes=execFileSync('git',['show',':'+path],{maxBuffer:8*1024*1024});
+    if(bytes.length<4 || bytes[0]!==0xff || bytes[1]!==0xd8 || bytes.at(-2)!==0xff || bytes.at(-1)!==0xd9){
+      console.error('Invalid JPEG: '+path);failed=true;
+    }
+    continue;
+  }
   if(!allowed.test(path)||/(?:^|\/)(?:\.env[^/]*|\.credentials[^/]*|node_modules)(?:\/|$)/.test(path)){
     console.error('Unapproved tracked path: '+path);failed=true;continue;
   }
