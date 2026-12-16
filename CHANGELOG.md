@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added user-provided Desktop greeting screenshots comparing the combined preset with Standard, with limits on interpreting the displayed usage.
+
 ## 0.2.2 · compatibility repair · 2026-12-15
 
 - Adapt Tool Search to the 0.3.0-rc.2 tool registry while retaining the 0.2.2-rc.5 API path.
